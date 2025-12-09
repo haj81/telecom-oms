@@ -1,0 +1,9 @@
+{
+  "partyId": "TEST_PARTY_001",
+  "productCode": "POSTPAID_BASIC",
+  "operation": "NEW",
+  "channel": "WEB",
+  "payload": {
+    "simType": "ESIM"
+  }
+}

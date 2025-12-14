@@ -8,14 +8,16 @@ public class CrmOrderRequest {
     private String orderType; // NEW, MODIFY, CANCEL
     private String channel;
     private List<CrmOrderItem> items;
+    private String correlationId; // Unique identifier for tracking the request across systems
 
     public CrmOrderRequest() {}
-    public CrmOrderRequest(String externalOrderId, String customerId, String orderType, String channel, List<CrmOrderItem> items) {
+    public CrmOrderRequest(String externalOrderId, String customerId, String orderType, String channel, List<CrmOrderItem> items, String correlationId) {
         this.externalOrderId = externalOrderId;
         this.customerId = customerId;
         this.orderType = orderType;
         this.channel = channel;
         this.items = items;
+        this.correlationId = correlationId;
     }
 
     public String getExternalOrderId() { return externalOrderId; }
@@ -29,6 +31,20 @@ public class CrmOrderRequest {
     public List<CrmOrderItem> getItems() { return items; }
     public void setItems(List<CrmOrderItem> items) { this.items = items; }
     
+    /**
+     * Gets the correlation ID.
+     * 
+     * @return the correlation ID
+     */
+    public String getCorrelationId() { return correlationId; }
+
+    /**
+     * Sets the correlation ID.
+     * 
+     * @param correlationId the correlation ID to set
+     */
+    public void setCorrelationId(String correlationId) { this.correlationId = correlationId; }
+
     public static class CrmOrderItem {
         private String productCode;
         private String action; // ADD, DELETE

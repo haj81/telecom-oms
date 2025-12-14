@@ -28,6 +28,7 @@ public class CreateCRMOrderAction implements WorkflowAction {
         String responsePayload = null;
         String status = "FAILED";
         String errorMessage = null;
+        String correlationId = context.getRequest().getCorrelationId(); // Get correlationId from request
         
         try {
             com.telecom.oms.integration.dto.crm.CrmOrderRequest dto = new com.telecom.oms.integration.dto.crm.CrmOrderRequest();
@@ -35,6 +36,8 @@ public class CreateCRMOrderAction implements WorkflowAction {
             dto.setCustomerId(context.getRequest().getPartyId());
             dto.setOrderType(context.getRequest().getOperation().getOperationCode());
             dto.setChannel(context.getRequest().getChannel().getChannelCode());
+            dto.setCorrelationId(correlationId); // Set correlationId in the DTO
+            
             // Add dummy item
             com.telecom.oms.integration.dto.crm.CrmOrderRequest.CrmOrderItem item = new com.telecom.oms.integration.dto.crm.CrmOrderRequest.CrmOrderItem();
             item.setProductCode(context.getRequest().getFlow().getProduct().getProductCode());

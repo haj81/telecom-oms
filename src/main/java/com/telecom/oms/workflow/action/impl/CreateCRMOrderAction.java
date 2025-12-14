@@ -15,9 +15,19 @@ public class CreateCRMOrderAction implements WorkflowAction {
     private final TransactionLogService transactionLogService;
     private final ObjectMapper objectMapper;
 
+    private String correlationId; // Unique identifier for tracking the request across systems
+
     public CreateCRMOrderAction(TransactionLogService transactionLogService, ObjectMapper objectMapper) {
         this.transactionLogService = transactionLogService;
         this.objectMapper = objectMapper;
+    }
+
+    public String getCorrelationId() {
+        return correlationId;
+    }
+
+    public void setCorrelationId(String correlationId) {
+        this.correlationId = correlationId;
     }
 
     @Override
@@ -35,6 +45,8 @@ public class CreateCRMOrderAction implements WorkflowAction {
             dto.setCustomerId(context.getRequest().getPartyId());
             dto.setOrderType(context.getRequest().getOperation().getOperationCode());
             dto.setChannel(context.getRequest().getChannel().getChannelCode());
+            // Set correlationId from the request model
+            dto.setCorrelationId(context.getRequest().getChannel().getChannelCode());
             // Add dummy item
             com.telecom.oms.integration.dto.crm.CrmOrderRequest.CrmOrderItem item = new com.telecom.oms.integration.dto.crm.CrmOrderRequest.CrmOrderItem();
             item.setProductCode(context.getRequest().getFlow().getProduct().getProductCode());

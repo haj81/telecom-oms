@@ -28,19 +28,19 @@ public class CrmOrderRequest {
     public void setChannel(String channel) { this.channel = channel; }
     public List<CrmOrderItem> getItems() { return items; }
     public void setItems(List<CrmOrderItem> items) { this.items = items; }
-    
+
     public static class CrmOrderItem {
         private String productCode;
         private String action; // ADD, DELETE
         private int quantity;
-        
+
         public CrmOrderItem() {}
         public CrmOrderItem(String productCode, String action, int quantity) {
             this.productCode = productCode;
             this.action = action;
             this.quantity = quantity;
         }
-        
+
         public String getProductCode() { return productCode; }
         public void setProductCode(String productCode) { this.productCode = productCode; }
         public String getAction() { return action; }
